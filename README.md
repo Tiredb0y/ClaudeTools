@@ -6,7 +6,7 @@ Windows desktop workspace for Pi, Claude Code, and the Claude Desktop message br
 
 Download [CloudTools_0.2.2_x64-setup.exe from Releases](https://github.com/Tiredb0y/ClaudeTools/releases/tag/v0.2.2-preview.20261211). The same setup is checked in under [`installers/`](installers/), with its SHA-256 and build receipt.
 
-This is an **unsigned prerelease**. Installer compilation and extraction/readback passed; installation, upgrade, and uninstall in a disposable Windows environment remain **BLOCKED**. The guard requires per-user installation and rejects conflicting installations. The repository is private while redistribution prerequisites remain unresolved.
+This is an **unsigned prerelease**. Installer compilation and extraction/readback passed; installation, upgrade, and uninstall in a disposable Windows environment remain **BLOCKED**. The guard requires per-user installation and rejects conflicting installations. The repository is public. Signing and third-party redistribution prerequisites remain unresolved; publication does not establish release qualification or license clearance.
 
 Windows x64 and WebView2 are required. Node/Pi, Claude Code, Claude Desktop, Chrome, provider access, and their authentication are separate prerequisites for the corresponding features. Install the Desktop extension through its explicit consent flow. The setup uses the standard installed application environment; the optional PowerShell launcher supports a separate portable data directory.
 
