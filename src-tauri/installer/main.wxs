@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+ <Product Id="{B332870E-6A13-4C23-B0EE-D64CC38CBA70}" Name="CloudTools" Language="1033" Version="0.2.2" Manufacturer="cloudtools" UpgradeCode="{167335A0-781C-5091-83F8-2FCC56B87BF8}">
+  <Package Id="*" InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" Description="CloudTools 0.2.2 per-user installer"/>
+  <MediaTemplate EmbedCab="yes"/>
+  <Property Id="ARPNOREPAIR" Value="1"/>
+  <Property Id="MSIFASTINSTALL" Value="0"/>
+  <Property Id="ARPPRODUCTICON" Value="CloudToolsIcon"/>
+  <Icon Id="CloudToolsIcon" SourceFile="$(var.SourceRoot)\src-tauri\icons\icon.ico"/>
+  <Condition Message="CloudTools requires 64-bit Windows.">VersionNT64</Condition>
+  <Condition Message="This is a per-user package. ALLUSERS is not supported.">NOT ALLUSERS</Condition>
+  <Condition Message="Repair/reinstall is not qualified. Use Windows uninstall while preserving user data, then run setup again.">NOT Installed OR REMOVE="ALL"</Condition>
+  <Upgrade Id="{167335A0-781C-5091-83F8-2FCC56B87BF8}"><UpgradeVersion Minimum="0.0.0" IncludeMinimum="yes" OnlyDetect="yes" Property="RELATED_CLOUDTOOLS"/></Upgrade>
+  <Condition Message="Existing CloudTools installation detected. Automatic upgrade, reinstall, cross-format removal and downgrade are blocked.">NOT RELATED_CLOUDTOOLS OR REMOVE="ALL"</Condition>
+  <Binary Id="CloudToolsGuard" SourceFile="$(var.GuardPath)"/>
+  <CustomAction Id="SetGuardInteractive" Property="GUARD_MODE" Value="interactive"/>
+  <CustomAction Id="SetGuardUnattended" Property="GUARD_MODE" Value="unattended"/>
+  <CustomAction Id="CloudToolsValidateStartMenuShortcut" BinaryKey="CloudToolsGuard" ExeCommand='--validate-shortcut "[ProgramMenuFolder]CloudTools\CloudTools.lnk" "[LocalAppDataFolder]Programs\CloudTools\cloudtools.exe"' Execute="immediate" Impersonate="yes" Return="check"/>
+  <CustomAction Id="CloudToolsValidateDesktopShortcut" BinaryKey="CloudToolsGuard" ExeCommand='--validate-shortcut "[DesktopFolder]CloudTools.lnk" "[LocalAppDataFolder]Programs\CloudTools\cloudtools.exe"' Execute="immediate" Impersonate="yes" Return="check"/>
+  <CustomAction Id="CloudToolsValidateUninstallStartMenuShortcut" BinaryKey="CloudToolsGuard" ExeCommand='--validate-shortcut "[ProgramMenuFolder]CloudTools\CloudTools.lnk" "[LocalAppDataFolder]Programs\CloudTools\cloudtools.exe"' Execute="immediate" Impersonate="yes" Return="check"/>
+  <CustomAction Id="CloudToolsValidateUninstallDesktopShortcut" BinaryKey="CloudToolsGuard" ExeCommand='--validate-shortcut "[DesktopFolder]CloudTools.lnk" "[LocalAppDataFolder]Programs\CloudTools\cloudtools.exe"' Execute="immediate" Impersonate="yes" Return="check"/>
+  <CustomAction Id="CloudToolsPreflight" BinaryKey="CloudToolsGuard" ExeCommand='--preflight [GUARD_MODE] "[LocalAppDataFolder]Programs\CloudTools" msi' Execute="immediate" Impersonate="yes" Return="check"/>
+  <CustomAction Id="CloudToolsValidateUninstall" BinaryKey="CloudToolsGuard" ExeCommand='--validate-uninstall "[LocalAppDataFolder]Programs\CloudTools" msi' Execute="immediate" Impersonate="yes" Return="check"/>
+  <CustomAction Id="SetApprovedInstallDir" Property="INSTALLDIR" Value="[LocalAppDataFolder]Programs\CloudTools"/>
+  <InstallExecuteSequence>
+   <Custom Action="SetGuardInteractive" Before="SetGuardUnattended">NOT Installed AND NOT REMOVE AND UILevel &gt;= 5</Custom>
+   <Custom Action="SetGuardUnattended" Before="CloudToolsPreflight">NOT Installed AND NOT REMOVE AND UILevel &lt; 5</Custom>
+   <Custom Action="CloudToolsValidateUninstall" Before="CloudToolsPreflight">Installed AND REMOVE</Custom>
+   <Custom Action="CloudToolsValidateUninstallStartMenuShortcut" Before="CloudToolsPreflight">Installed AND REMOVE</Custom>
+   <Custom Action="CloudToolsValidateUninstallDesktopShortcut" Before="CloudToolsPreflight">Installed AND REMOVE</Custom>
+   <Custom Action="CloudToolsValidateStartMenuShortcut" Before="CloudToolsPreflight">NOT Installed AND NOT REMOVE</Custom>
+   <Custom Action="CloudToolsValidateDesktopShortcut" Before="CloudToolsPreflight">NOT Installed AND NOT REMOVE</Custom>
+   <Custom Action="CloudToolsPreflight" Before="InstallInitialize">NOT Installed AND NOT REMOVE</Custom>
+   <Custom Action="SetApprovedInstallDir" Before="CostFinalize">1</Custom>
+  </InstallExecuteSequence>
+  <Directory Id="TARGETDIR" Name="SourceDir">
+   <Directory Id="LocalAppDataFolder"><Directory Id="ProgramsDir" Name="Programs"><Directory Id="INSTALLDIR" Name="CloudTools"><Directory Id="ClaudeDir" Name="claude-code"/></Directory></Directory></Directory>
+   <Directory Id="ProgramMenuFolder"><Directory Id="ApplicationProgramsFolder" Name="CloudTools"/></Directory>
+   <Directory Id="DesktopFolder" Name="Desktop"/>
+  </Directory>
+  <DirectoryRef Id="INSTALLDIR">
+   <Component Id="Application" Guid="51f24fbb-ea15-56a0-b824-792f36cb0844" Win64="yes"><File Id="MainExe" Source="$(var.PayloadRoot)\cloudtools.exe" KeyPath="yes" Checksum="yes"/></Component>
+   <Component Id="AgentBridge" Guid="*" Win64="yes"><File Id="AgentBridgeFile" Source="$(var.PayloadRoot)\agentBridge.mjs" KeyPath="yes"/></Component>
+   <Component Id="McpIndex" Guid="*" Win64="yes"><File Id="McpIndexFile" Source="$(var.PayloadRoot)\index.mjs" KeyPath="yes"/></Component>
+   <Component Id="Terminal" Guid="*" Win64="yes"><File Id="TerminalFile" Source="$(var.PayloadRoot)\terminal.mjs" KeyPath="yes"/></Component>
+   <Component Id="Registration" Guid="*" Win64="yes"><RegistryValue Root="HKCU" Key="Software\cloudtools\CloudTools" Name="InstallDir" Type="string" Value="[INSTALLDIR]" KeyPath="yes"/><RegistryValue Root="HKCU" Key="Software\cloudtools\CloudTools" Name="InstallerFormat" Type="string" Value="msi"/></Component>
+  </DirectoryRef>
+  <DirectoryRef Id="ClaudeDir">
+   <Component Id="ClaudeIndex" Guid="*" Win64="yes"><File Id="ClaudeIndexFile" Source="$(var.PayloadRoot)\claude-code\index.mjs" KeyPath="yes"/></Component>
+   <Component Id="ClaudeHost" Guid="*" Win64="yes"><File Id="ClaudeHostFile" Source="$(var.PayloadRoot)\claude-code\claudeCodeHost.mjs" KeyPath="yes"/></Component>
+   <Component Id="ClaudeProxy" Guid="*" Win64="yes"><File Id="ClaudeProxyFile" Source="$(var.PayloadRoot)\claude-code\claudeCodeMcpProxy.mjs" KeyPath="yes"/></Component>
+  </DirectoryRef>
+  <DirectoryRef Id="ApplicationProgramsFolder">
+   <Component Id="StartMenuShortcut" Guid="*" Win64="yes">
+    <Shortcut Id="CloudToolsStartMenuShortcut" Name="CloudTools" Description="Runs CloudTools" Target="[!MainExe]" WorkingDirectory="INSTALLDIR" Icon="CloudToolsIcon"/>
+    <RegistryValue Root="HKCU" Key="Software\cloudtools\CloudTools" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes"/>
+   </Component>
+  </DirectoryRef>
+  <DirectoryRef Id="DesktopFolder">
+   <Component Id="DesktopShortcut" Guid="*" Win64="yes">
+    <Shortcut Id="CloudToolsDesktopShortcut" Name="CloudTools" Description="Runs CloudTools" Target="[!MainExe]" WorkingDirectory="INSTALLDIR" Icon="CloudToolsIcon"/>
+    <RegistryValue Root="HKCU" Key="Software\cloudtools\CloudTools" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes"/>
+   </Component>
+  </DirectoryRef>
+  <Feature Id="CloudTools" Title="CloudTools" Level="1" Absent="disallow"><ComponentRef Id="Application"/><ComponentRef Id="AgentBridge"/><ComponentRef Id="McpIndex"/><ComponentRef Id="Terminal"/><ComponentRef Id="ClaudeIndex"/><ComponentRef Id="ClaudeHost"/><ComponentRef Id="ClaudeProxy"/><ComponentRef Id="Registration"/><ComponentRef Id="StartMenuShortcut"/><ComponentRef Id="DesktopShortcut"/></Feature>
+  <UIRef Id="WixUI_Minimal"/>
+  <WixVariable Id="WixUILicenseRtf" Value="$(var.InstallerRoot)\license.rtf"/>
+ </Product>
+</Wix>

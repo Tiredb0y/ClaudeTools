@@ -1,0 +1,78 @@
+{
+  "schema": "cloudtools-exact-package-ui-v1",
+  "phase": "create",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "React application rendered from embedded assets",
+      "status": "PASS"
+    },
+    {
+      "name": "Dashboard explicitly does not verify sign-in",
+      "status": "PASS"
+    },
+    {
+      "name": "Settings explicitly separates process status from authentication",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic project created through UI and native IPC",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic account created without sign-in or browser launch",
+      "status": "PASS"
+    }
+  ],
+  "pages": [
+    {
+      "label": "Shared Pi",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Agents",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Projects",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Dashboard",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Accounts",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Usage Monitor",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Logs",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Settings",
+      "status": "PASS",
+      "rendered": true
+    },
+    {
+      "label": "Pi Chats",
+      "status": "PASS",
+      "rendered": true
+    }
+  ],
+  "externalAuthenticationTested": false,
+  "providerRequestsSent": false,
+  "interaction": "CDP DOM actions against the packaged WebView; actual Rust IPC and SQLite, no mocked product APIs",
+  "errorType": ""
+}

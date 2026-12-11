@@ -1,0 +1,32 @@
+{
+  "schema": "cloudtools-packaged-maintenance-longpath-v1",
+  "createdUtc": "2026-12-11T16:05:12.246366+00:00",
+  "status": "PASS",
+  "helper": {
+    "relative": "source-working-copy/CloudTools/src-tauri/resources/pi-maintenance.exe",
+    "sizeBytes": 10596136,
+    "sha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+    "buildReceipt": "maintenance-helper-build.json"
+  },
+  "command": "pi-maintenance.exe uninstall --agent-dir <mission-owned fixture> --session-dir <fixture sessions> --node <installed Node executable>",
+  "exitCode": 0,
+  "result": {
+    "type": "result",
+    "success": true,
+    "status": "uninstalled",
+    "anotherInstallation": true
+  },
+  "checks": {
+    "oneSuccessfulResult": true,
+    "statusUninstalled": true,
+    "longPathOver260": true,
+    "installRemoved": true,
+    "outsideJunctionTargetPreserved": true,
+    "authFixturePreserved": true,
+    "sessionHistoryPreserved": true,
+    "noUninstallStagingLeft": true
+  },
+  "fixtureCleanup": "PASS",
+  "outputHandling": "Only parsed status fields were retained; raw child output was not persisted. Fixture contents were synthetic and owned by this mission.",
+  "scope": "Fresh packaged maintenance helper performed managed-install uninstall against a synthetic disposable fixture; no real Pi installation, authentication data, or sessions were targeted."
+}

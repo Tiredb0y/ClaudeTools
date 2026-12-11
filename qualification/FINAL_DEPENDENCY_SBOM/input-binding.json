@@ -1,0 +1,23 @@
+{
+  "schema": "cloudtools-sbom-input-binding-v1",
+  "checkedUtc": "2026-12-11T17:25:39.841962+00:00",
+  "inputs": [
+    {
+      "path": "package-lock.json",
+      "sha256": "5aeb0ddebfe5207b2f3a6cc0e89f1a4dd3b949b4c0924779ba6cd22f3eccbfe8"
+    },
+    {
+      "path": "mcp-server/package-lock.json",
+      "sha256": "868749b6ee7a2eb36e397a803cc5efcca06d263204b41dd409fd174fe0f0ede1"
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "sha256": "2c28aed8bc4b5800b98921d4e5ea955bd3ac8e212e9f8f3558ed072aa96c002c"
+    }
+  ],
+  "componentRecords": 997,
+  "helperSha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+  "appSha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+  "dependencyGraphResolved": false,
+  "targetFiltered": false
+}

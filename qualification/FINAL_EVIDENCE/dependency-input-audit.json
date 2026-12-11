@@ -1,0 +1,183 @@
+{
+  "schema": "cloudtools-dependency-input-audit-v1",
+  "source": {
+    "root": {
+      "project": "root",
+      "packageName": "cloudtools",
+      "packageVersion": "0.2.2",
+      "lockSha256": "5aeb0ddebfe5207b2f3a6cc0e89f1a4dd3b949b4c0924779ba6cd22f3eccbfe8",
+      "declaredDirectDependencyCount": 22,
+      "installedDirectDependencyCount": 22,
+      "missingDirectDependencies": [],
+      "lockVersionMismatches": [],
+      "directDependencies": {
+        "@modelcontextprotocol/sdk": {
+          "version": "1.32.2",
+          "lockVersion": "1.32.2",
+          "declared": "^1.32.2"
+        },
+        "@tauri-apps/api": {
+          "version": "2.12.5",
+          "lockVersion": "2.12.5",
+          "declared": "^2"
+        },
+        "@tauri-apps/cli": {
+          "version": "2.12.6",
+          "lockVersion": "2.12.6",
+          "declared": "^2"
+        },
+        "@tauri-apps/plugin-dialog": {
+          "version": "2.8.4",
+          "lockVersion": "2.8.4",
+          "declared": "^2.8.4"
+        },
+        "@tauri-apps/plugin-fs": {
+          "version": "2.7.1",
+          "lockVersion": "2.7.1",
+          "declared": "^2.7.1"
+        },
+        "@tauri-apps/plugin-opener": {
+          "version": "2.7.3",
+          "lockVersion": "2.7.3",
+          "declared": "^2"
+        },
+        "@tauri-apps/plugin-os": {
+          "version": "2.4.0",
+          "lockVersion": "2.4.0",
+          "declared": "^2.4.0"
+        },
+        "@tauri-apps/plugin-process": {
+          "version": "2.4.0",
+          "lockVersion": "2.4.0",
+          "declared": "^2.4.0"
+        },
+        "@tauri-apps/plugin-shell": {
+          "version": "2.6.0",
+          "lockVersion": "2.6.0",
+          "declared": "^2.6.0"
+        },
+        "@types/better-sqlite3": {
+          "version": "9.6.0",
+          "lockVersion": "9.6.0",
+          "declared": "^9.6.0"
+        },
+        "@types/node": {
+          "version": "26.6.6",
+          "lockVersion": "26.6.6",
+          "declared": "^26.6.6"
+        },
+        "@types/react": {
+          "version": "19.3.0",
+          "lockVersion": "19.3.0",
+          "declared": "^19.1.8"
+        },
+        "@types/react-dom": {
+          "version": "19.3.0",
+          "lockVersion": "19.3.0",
+          "declared": "^19.1.6"
+        },
+        "@vitejs/plugin-react": {
+          "version": "6.3.0",
+          "lockVersion": "6.3.0",
+          "declared": "^6.0.2"
+        },
+        "better-sqlite3": {
+          "version": "13.2.0",
+          "lockVersion": "13.2.0",
+          "declared": "^13.2.0"
+        },
+        "react": {
+          "version": "19.3.1",
+          "lockVersion": "19.3.1",
+          "declared": "^19.1.0"
+        },
+        "react-dom": {
+          "version": "19.3.1",
+          "lockVersion": "19.3.1",
+          "declared": "^19.1.0"
+        },
+        "react-markdown": {
+          "version": "10.1.0",
+          "lockVersion": "10.1.0",
+          "declared": "^10.1.0"
+        },
+        "rehype-highlight": {
+          "version": "7.0.2",
+          "lockVersion": "7.0.2",
+          "declared": "^7.0.2"
+        },
+        "remark-gfm": {
+          "version": "4.0.1",
+          "lockVersion": "4.0.1",
+          "declared": "^4.0.1"
+        },
+        "typescript": {
+          "version": "6.0.3",
+          "lockVersion": "6.0.3",
+          "declared": "~6.0.3"
+        },
+        "vite": {
+          "version": "8.3.8",
+          "lockVersion": "8.3.8",
+          "declared": "^8.0.16"
+        }
+      },
+      "tree": {
+        "directories": 900,
+        "files": 7475,
+        "bytes": 147072884,
+        "reparsePoints": 0,
+        "reparseExamples": []
+      }
+    },
+    "mcpServer": {
+      "project": "mcp-server",
+      "packageName": "@cloudtools/pi-mcp-server",
+      "packageVersion": "2.0.0",
+      "lockSha256": "868749b6ee7a2eb36e397a803cc5efcca06d263204b41dd409fd174fe0f0ede1",
+      "declaredDirectDependencyCount": 6,
+      "installedDirectDependencyCount": 6,
+      "missingDirectDependencies": [],
+      "lockVersionMismatches": [],
+      "directDependencies": {
+        "@modelcontextprotocol/sdk": {
+          "version": "1.32.2",
+          "lockVersion": "1.32.2",
+          "declared": "^1.0.4"
+        },
+        "@types/node": {
+          "version": "22.20.5",
+          "lockVersion": "22.20.5",
+          "declared": "^22.10.5"
+        },
+        "esbuild": {
+          "version": "0.28.2",
+          "lockVersion": "0.28.2",
+          "declared": "^0.28.2"
+        },
+        "execa": {
+          "version": "9.6.1",
+          "lockVersion": "9.6.1",
+          "declared": "^9.5.2"
+        },
+        "glob": {
+          "version": "14.0.7",
+          "lockVersion": "14.0.7",
+          "declared": "^14.0.7"
+        },
+        "typescript": {
+          "version": "5.9.3",
+          "lockVersion": "5.9.3",
+          "declared": "^5.7.3"
+        }
+      },
+      "tree": {
+        "directories": 686,
+        "files": 4501,
+        "bytes": 63731749,
+        "reparsePoints": 0,
+        "reparseExamples": []
+      }
+    }
+  }
+}

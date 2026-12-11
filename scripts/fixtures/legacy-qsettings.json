@@ -1,0 +1,10 @@
+{
+  "fontSize": {"kind": 4, "value": 15},
+  "enterSend": {"kind": 1, "value": "true"},
+  "autoCompaction": {"kind": 1, "value": "false"},
+  "autoRetry": {"kind": 1, "value": "true"},
+  "saveDrafts": {"kind": 1, "value": "true"},
+  "showLog": {"kind": 1, "value": "false"},
+  "pinnedSessions": {"kind": 7, "value": ["29e67821bedc391a811d7fd8", "another-key"]},
+  "drafts": {"kind": 1, "value": "{\"29e67821bedc391a811d7fd8\": \"سلام fixture draft\"}"}
+}

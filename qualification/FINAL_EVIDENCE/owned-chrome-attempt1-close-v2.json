@@ -1,0 +1,6 @@
+{
+  "closeMessagesSent": 7,
+  "exitConfirmed": true,
+  "scope": "Only the uniquely matched mission synthetic Chrome profile root; all its top-level windows receive WM_CLOSE.",
+  "schema": "cloudtools-owned-chrome-attempt1-normal-close-v2"
+}

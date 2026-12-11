@@ -1,0 +1,7 @@
+# License provenance notice
+
+The `LICENSE` file in this source candidate was copied from the mutable CloudTools workspace root before staged source edits. Its text identifies an MIT license and names “CloudTools Contributors” for 2026, but the copy was not accompanied by a verified owner authorization, provenance record, contributor assignment, or other evidence establishing authority to license all files in this tree.
+
+This candidate therefore does **not** represent that the code is authorized for MIT distribution or that all dependencies/assets are covered by that text. Before any public GitHub upload or distribution, the owner must verify the copyright/licensing authority for the full source tree and its third-party materials, and either approve the existing license or provide an authorized replacement. Do not alter the license text to imply approval.
+
+The local engineering tree and portable build **do include** the Pi Chats maintenance implementation and packaged `pi-maintenance.exe`. That implementation was copied from a trusted sibling Pi Chats source tree for local testing. Neither that transfer nor a successful local build establishes authorship, license coverage, or redistribution rights. No maintenance-code license or permission was verified. The maintenance component therefore remains local-only and must not be publicly released or redistributed until its provenance and rights are independently verified and authorized.

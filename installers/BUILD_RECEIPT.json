@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "scope": "Compilation only; installer never executed; unsigned prerelease; lifecycle remains BLOCKED",
+  "setupSha256": "788c09796bfea2fc4caa15fe81ba7c1071968768d4bfce8be5012ddd38374997",
+  "setupBytes": 15374108,
+  "payload": [
+    {
+      "path": "cloudtools.exe",
+      "sha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf"
+    },
+    {
+      "path": "pi-maintenance.exe",
+      "sha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae"
+    },
+    {
+      "path": "agentBridge.mjs",
+      "sha256": "c2982fac870ad43a8bc0298d7e0ec56e197f75582555040e0c3d9ed45fed0c0f"
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "4710901ee916cfa9924dd09bea1ac6e8e62c80b3e09e605be6dc8c98039c9e99"
+    },
+    {
+      "path": "terminal.mjs",
+      "sha256": "5f68ea05e748ba4f9d5d792789a750175f513ca1d5284bdc736963ca486929c0"
+    },
+    {
+      "path": "claude-code/index.mjs",
+      "sha256": "2c9bab146712034b10eb56e72e3c8c55b44c5ea2e89afa4fcd3ed823a98b03fe"
+    },
+    {
+      "path": "claude-code/claudeCodeHost.mjs",
+      "sha256": "50fc34405b031d08afce45af03abe35338951067cdb755a5a82b228a361b5c4a"
+    },
+    {
+      "path": "claude-code/claudeCodeMcpProxy.mjs",
+      "sha256": "4d3513af4deee5607b889f53dcc2b90e0832bd52a22960914d7fe5b44030927c"
+    },
+    {
+      "path": "CloudTools-Desktop-Pi-Bridge-0.1.3.mcpb",
+      "sha256": "6bcebeea3f0e60e9161cf225751f9fb20e086f619a718a49399eaadd981b3a0d"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "6bc84cda4874e33b65ab7a8173ceb630a39bde1b4c916018796c8a5788b9a51c"
+    }
+  ],
+  "archiveReadback": {
+    "status": "PASS",
+    "payloadFilesCompared": 10,
+    "installerExecuted": false
+  }
+}

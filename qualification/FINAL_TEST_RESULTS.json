@@ -1,0 +1,346 @@
+{
+  "schema": "cloudtools-autonomous-final-results-v1",
+  "generatedUtc": "2026-12-11T17:25:39.841962+00:00",
+  "releaseDecision": "BLOCKED",
+  "deliveryDisposition": "Sealed unsigned local candidate; feasible engineering/reporting complete; full acceptance and publication blocked",
+  "payloadAppSha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+  "payloadHelperSha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+  "caseCount": 32,
+  "totals": {
+    "PASS": 21,
+    "FAIL": 0,
+    "BLOCKED": 9,
+    "NOT TESTED": 2
+  },
+  "cases": [
+    {
+      "id": "AM001",
+      "name": "Protected input integrity",
+      "status": "PASS",
+      "scope": "Current selected original source and sealed prior deliveries; backup assurance retains historical limits",
+      "evidence": [
+        "FINAL_EVIDENCE/existing-input-integrity-final.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM002",
+      "name": "Isolated source/dependency staging",
+      "status": "PASS",
+      "scope": "Copied source/direct dependencies; no full transitive supply-chain authentication",
+      "evidence": [
+        "FINAL_EVIDENCE/source-copy-provenance.json",
+        "FINAL_EVIDENCE/dependency-input-audit.json",
+        "FINAL_EVIDENCE/isolated-build-inputs.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM003",
+      "name": "Native release regression",
+      "status": "PASS",
+      "scope": "86 tests, zero failed; release native tests, fixtures and real Windows IPC/job checks",
+      "evidence": [
+        "FINAL_EVIDENCE/native-build-test-v2.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM004",
+      "name": "Production app build and identity",
+      "status": "PASS",
+      "scope": "Tauri no-bundle production app; x64 PE32+, version 0.2.2; unsigned",
+      "evidence": [
+        "FINAL_EVIDENCE/tauri-release-executable-build.json",
+        "FINAL_EVIDENCE/artifact-pe-identity-v2.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM005",
+      "name": "mcp-bridge",
+      "status": "PASS",
+      "scope": "Windows process/streaming fixture; no provider authentication",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM006",
+      "name": "mcp-workspace-security",
+      "status": "PASS",
+      "scope": "Workspace containment and symlink fixture",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM007",
+      "name": "mcp-log-redaction",
+      "status": "PASS",
+      "scope": "Logger redaction fixture",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM008",
+      "name": "claude-code-protocol",
+      "status": "PASS",
+      "scope": "Protocol fixture",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM009",
+      "name": "claude-code-integration-fixture",
+      "status": "PASS",
+      "scope": "Real Windows owner/job/proxy with fixture CLI; modelEvidence false",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM010",
+      "name": "release-metadata",
+      "status": "PASS",
+      "scope": "Source/release metadata",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM011",
+      "name": "release-exclusions",
+      "status": "PASS",
+      "scope": "Static release resource/privacy policy",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM012",
+      "name": "maintenance-lifecycle-fixture",
+      "status": "PASS",
+      "scope": "Actual TSX handlers; all IPC/dialog/events mocked",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM013",
+      "name": "desktop-pi-discovery-security",
+      "status": "PASS",
+      "scope": "Packaged MCP and real named pipes; no actual Desktop/model/OS ACL acceptance",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM014",
+      "name": "installer-static-policy",
+      "status": "PASS",
+      "scope": "Static installer policy; no lifecycle",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM015",
+      "name": "maintenance-longpaths",
+      "status": "PASS",
+      "scope": "Python disposable paths/junctions; no installer",
+      "evidence": [
+        "FINAL_EVIDENCE/suite-log-readback.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM016",
+      "name": "Current helper smoke/status",
+      "status": "PASS",
+      "scope": "Help and read-only status; existing npm installation observed, not isolated install acceptance",
+      "evidence": [
+        "FINAL_EVIDENCE/maintenance-helper-smoke-v2.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM017",
+      "name": "Current helper packaged longpath uninstall",
+      "status": "PASS",
+      "scope": "Synthetic owned managed layout; long paths/junction/auth/history preservation; no complete lifecycle",
+      "evidence": [
+        "FINAL_EVIDENCE/packaged-maintenance-longpath.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM018",
+      "name": "Exact package frontend/navigation/create",
+      "status": "PASS",
+      "scope": "Nine production pages, actual UI handlers/native IPC/SQLite; DOM via temporary loopback CDP",
+      "evidence": [
+        "FINAL_EVIDENCE/exact-package-ui-create.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM019",
+      "name": "Exact package persistent relaunch",
+      "status": "PASS",
+      "scope": "Synthetic project/account survive normal close and restart",
+      "evidence": [
+        "FINAL_EVIDENCE/exact-package-ui-persistence.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM020",
+      "name": "Exact package shutdown",
+      "status": "PASS",
+      "scope": "Two normal closes; zero remaining in recorded owned process trees; unsnapshotted transient/detached processes not comprehensively covered",
+      "evidence": [
+        "FINAL_EVIDENCE/exact-package-runtime.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM021",
+      "name": "Exact package Chrome isolation",
+      "status": "PASS",
+      "scope": "UI handler, new root/exact dedicated profile, owned tree exit and preexisting browser identity preservation; no authentication",
+      "evidence": [
+        "FINAL_EVIDENCE/exact-package-chrome-isolation.json"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "AM022",
+      "name": "Claude Desktop designated-user/auth/live acceptance",
+      "status": "BLOCKED",
+      "scope": "Current-user source/unit/IPC fixture coverage exists; official designated-user registration and authenticated live turn absent",
+      "evidence": [],
+      "reason": "Login completion/official registration/live acceptance evidence absent; running is not sign-in."
+    },
+    {
+      "id": "AM023",
+      "name": "Claude Code authenticated live acceptance",
+      "status": "BLOCKED",
+      "scope": "Protocol and fixture owner/proxy/job suites passed",
+      "evidence": [],
+      "reason": "No login-completion notification or current real CLI authenticated response evidence."
+    },
+    {
+      "id": "AM024",
+      "name": "Dedicated Chrome Google sign-in",
+      "status": "BLOCKED",
+      "scope": "Dedicated root isolation passed; sign-in not inspected",
+      "evidence": [],
+      "reason": "User authentication confirmation absent; personal-profile migration is outside scope."
+    },
+    {
+      "id": "AM025",
+      "name": "Current MSI/NSIS install/update/uninstall",
+      "status": "BLOCKED",
+      "scope": "Static policy only; current production executable built with --no-bundle",
+      "evidence": [],
+      "reason": "Qualified disposable Windows guest/snapshot unavailable; host lifecycle execution not authorized."
+    },
+    {
+      "id": "AM026",
+      "name": "Signing and redistribution clearance",
+      "status": "BLOCKED",
+      "scope": "Unsigned app/helper with incomplete SBOM and license review",
+      "evidence": [
+        "FINAL_EVIDENCE/artifact-pe-identity-v2.json",
+        "FINAL_DEPENDENCY_SBOM/README.md"
+      ],
+      "reason": "Approved signing identity/key policy and complete redistribution prerequisites unavailable."
+    },
+    {
+      "id": "AM027",
+      "name": "Designated standard test user acceptance",
+      "status": "BLOCKED",
+      "scope": "Current exact package ran under a different nonadmin identity",
+      "evidence": [
+        "FINAL_EVIDENCE/exact-package-runtime.json"
+      ],
+      "reason": "Designated test identity not established; nonadmin runtime success is narrower."
+    },
+    {
+      "id": "AM028",
+      "name": "Current helper full actual managed lifecycle",
+      "status": "BLOCKED",
+      "scope": "Current helper smoke/synthetic uninstall and TSX fixtures passed",
+      "evidence": [],
+      "reason": "Discovery observes existing npm install; real install/update/uninstall could affect an unrelated installation. No qualified isolated environment."
+    },
+    {
+      "id": "AM029",
+      "name": "Current maintenance full Python/UI regression",
+      "status": "BLOCKED",
+      "scope": "Permanent three longpath regressions passed; prior broader suites remain historical",
+      "evidence": [],
+      "reason": "PySide6 is absent from current mission Python environment; no global dependency installation performed."
+    },
+    {
+      "id": "AM030",
+      "name": "Current package live provider streaming/cancellation",
+      "status": "BLOCKED",
+      "scope": "Fresh MCP/Claude fixture streaming/cancellation passed; earlier live tests apply to earlier payload",
+      "evidence": [],
+      "reason": "Fresh authenticated provider/live UI acceptance absent for this app hash."
+    },
+    {
+      "id": "AM031",
+      "name": "Performance benchmark",
+      "status": "NOT TESTED",
+      "scope": "Current app working-set samples 26.75/25.46 MiB and cycle durations are observations",
+      "evidence": [
+        "FINAL_EVIDENCE/exact-package-runtime.json"
+      ],
+      "reason": "No controlled latency/CPU/total-tree-memory benchmark or performance threshold."
+    },
+    {
+      "id": "AM032",
+      "name": "Historical active Cycle3 shutdown",
+      "status": "NOT TESTED",
+      "scope": "New owned instances have fresh shutdown coverage",
+      "evidence": [],
+      "reason": "Historical session preserved; missing startup binding cannot be reconstructed by terminating it."
+    }
+  ],
+  "countingRule": "Mission cases are grouped scopes, not counts of individual assertions. Native 86 and fixture assertion counts are not added to case totals. Prior CT001-CT027 closure remains a separate historical matrix.",
+  "retainedAttempts": [
+    {
+      "name": "Initial direct-Cargo blank-page package",
+      "status": "FAIL",
+      "resolution": "Superseded by production Tauri build and current exact-package UI PASS."
+    },
+    {
+      "name": "Native Cargo argument ordering",
+      "status": "FAIL",
+      "resolution": "Corrected native runner; 86 passed. Original failed receipt retained in mission; shared log names were overwritten by corrected run."
+    },
+    {
+      "name": "Chrome isolation attempts 1 and 2",
+      "status": "FAIL",
+      "resolution": "Harness separator normalization defect; preserved public attempts. Corrected fresh attempt passed all eight checks."
+    }
+  ],
+  "externalAuthenticationTested": false,
+  "sleepPerformed": false,
+  "hashSealVerification": "See external mission evidence independent-final-readback.json after seal; verification itself is outside the release tree to avoid circular hashes."
+}

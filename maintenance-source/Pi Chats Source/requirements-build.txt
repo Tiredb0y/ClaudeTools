@@ -1,0 +1,4 @@
+# Versions used to build and verify this source package.
+PySide6==6.12.0
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.8

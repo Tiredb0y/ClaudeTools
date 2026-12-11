@@ -1,0 +1,36 @@
+{
+  "name": "@cloudtools/pi-mcp-server",
+  "version": "2.0.0",
+  "description": "MCP Server v2.0 - Claude as Controller, Pi as Runtime",
+  "main": "dist/index.mjs",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node build-bundle.mjs",
+    "build:bundle": "node build-bundle.mjs",
+    "start": "node dist/index.mjs",
+    "bridge": "node dist/agentBridge.mjs",
+    "test:bridge": "npm run build && node test-agent-bridge.mjs",
+    "test:security": "npm run build && node test-workspace-security.mjs",
+    "test:logging": "npm run build && node test-log-redaction.mjs",
+    "terminal": "node dist/terminal.mjs",
+    "dev": "npm run build && node dist/index.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "pi",
+    "claude",
+    "coding-agent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "execa": "^9.5.2",
+    "glob": "^14.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.3"
+  }
+}

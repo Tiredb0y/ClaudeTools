@@ -1,0 +1,37 @@
+{
+  "schema": "cloudtools-maintenance-helper-smoke-v2",
+  "createdUtc": "2026-12-11T16:08:46.305498+00:00",
+  "status": "PASS",
+  "helper": {
+    "relative": "source-working-copy/CloudTools/src-tauri/resources/pi-maintenance.exe",
+    "sizeBytes": 10596136,
+    "sha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+    "buildReceipt": "maintenance-helper-build.json"
+  },
+  "commands": [
+    {
+      "exitCode": 0,
+      "statusRecordCount": 0,
+      "status": null,
+      "stderrBytes": 0
+    },
+    {
+      "exitCode": 0,
+      "statusRecordCount": 1,
+      "status": {
+        "installed": true,
+        "ready": true,
+        "kind": "npm",
+        "version": "1.6.0"
+      },
+      "stderrBytes": 0
+    }
+  ],
+  "tempEnvironment": {
+    "TMP": "<MISSION>\\build-output\\tmp",
+    "TEMP": "<MISSION>\\build-output\\tmp",
+    "TMPDIR": "<MISSION>\\build-output\\tmp"
+  },
+  "fixtureCleanup": "PASS",
+  "scope": "Read-only helper --help and status smoke; status scans for a locally discoverable installation and does not install, update, or uninstall."
+}

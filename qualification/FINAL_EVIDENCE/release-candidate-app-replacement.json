@@ -1,0 +1,9 @@
+{
+  "schema": "cloudtools-release-candidate-app-replacement-v1",
+  "oldCandidateAppSha256": "550c5550b8323e16eca28bd69b11630cfea1882c3ccc52d4f4e3f10bba5e5a4c",
+  "newTauriBuildSha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+  "candidateAppSha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+  "sizeBytes": 12784128,
+  "status": "PASS",
+  "reason": "Replaced the initial direct-Cargo test executable after its exact-package runtime displayed a blank page; the Tauri CLI release build embeds frontendDist."
+}

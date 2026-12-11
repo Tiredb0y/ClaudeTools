@@ -1,0 +1,106 @@
+// Actual Pi/FCC, independent Claude Code and Desktop components with synthetic browser IPC only.
+import { chromium } from '../.build/pi-chats-ui-redesign/test-tools/node_modules/playwright-core/index.mjs';
+import { build } from '../mcp-server/node_modules/esbuild/lib/main.js';
+import { createServer } from 'node:http';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root = path.resolve(import.meta.dirname, '..'), label = process.argv[2];
+if (!/^[a-z0-9-]+$/.test(label || '')) throw new Error('Unique safe label required');
+const out = path.join(root, '.build/pi-chats-ui-redesign', label); await mkdir(out);
+const result = { passed: false, syntheticBrowserFixture: true, nativeRuntimeEvidence: false, modelEvidence: false, checks: [] };
+const stub = path.join(root, 'scripts/fixtures/master-native-browser.ts');
+await build({ entryPoints: [path.join(root, 'scripts/fixtures/master-composers.tsx')], outfile: path.join(out, 'fixture.js'), bundle: true, format: 'esm', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, alias: { '@tauri-apps/api/core': stub, '@tauri-apps/api/webview': stub, '@tauri-apps/plugin-dialog': stub } });
+await writeFile(path.join(out, 'index.html'), '<!doctype html><html><head><link rel="stylesheet" href="fixture.css"><style>*{box-sizing:border-box}body{margin:0;font:14px Arial}html,body,#root{height:100%}[hidden]{display:none!important}</style></head><body><div id="root"></div><script type="module" src="fixture.js"></script></body></html>');
+const server = createServer(async (req, res) => { try { const name = req.url === '/' ? 'index.html' : req.url.slice(1); if (!['index.html','fixture.js','fixture.css'].includes(name)) return res.writeHead(404).end(); res.setHeader('Content-Type', name.endsWith('.js') ? 'application/javascript' : name.endsWith('.css') ? 'text/css' : 'text/html'); res.end(await readFile(path.join(out, name))); } catch { res.writeHead(500).end(); } });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
+  const page = await browser.newPage({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' });
+  const errors = []; page.on('pageerror', error => errors.push(String(error)));
+  await page.goto('http://127.0.0.1:' + server.address().port);
+  const toolbar = page.locator('.assistant-runtime-toolbar');
+  const select = toolbar.getByRole('combobox', { name: 'Assistant runtime' });
+  assert.deepEqual(await select.locator('option').allTextContents(), ['Pi Normal','FCC — Free Claude Code','Claude Desktop Bridge']);
+  const menu = toolbar.getByRole('button', { name: 'Open navigation', exact: true });
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  await menu.click();
+  await page.getByRole('button', { name: /Pi fixture conversation/ }).click();
+  const pane = () => page.locator('.pi-chats-page:visible');
+  const exact = ' \t\n\nسلام ABC 123 — متن\n\n  پایان\n\t ';
+  const sent = async (runtime, attached, whitespaceOnly = false) => {
+    const text = whitespaceOnly === 'empty' ? '' : whitespaceOnly ? String.fromCharCode(32,10,9,32) : exact + (attached ? '\nattachment' : '\nordinary');
+    const input = pane().getByRole('textbox', { name: /^Message / });
+    if (attached) { await pane().getByRole('button', { name: 'Attach files', exact: true }).click(); await pane().getByRole('list', { name: 'Attached files' }).waitFor(); }
+    await input.fill(text);
+    assert.equal(await input.inputValue(), text);
+    await pane().getByRole('button', { name: 'Send', exact: true }).click();
+    await page.waitForFunction(({runtime, attached, text}) => window.masterFixture.calls.some(c => attached ? c.command === 'attachment_send' && c.args.runtime === runtime && c.args.message === text : runtime === 'claude-code' ? c.command === 'claude_code_request' && c.args.action === 'send' && c.args.input.message === text : c.command === 'pi_chats_rpc' && c.args.command === 'prompt' && c.args.fields.expectedRuntime === runtime && c.args.fields.message === text), {runtime: attached && runtime === 'fcc' ? 'pi' : runtime, attached, text});
+    const message = pane().locator('.pi-chat-message.user .chat-user-text').last();
+    await message.waitFor({ state: 'attached' });
+    assert.equal(await message.textContent(), text, 'Displayed user text is exact');
+    assert.equal(await message.evaluate(el => getComputedStyle(el).whiteSpace), 'pre-wrap');
+    await page.waitForFunction(() => !document.querySelector('.pi-chats-page:not([hidden]) .chat-stop-button'));
+    await input.waitFor();
+    await page.waitForFunction(() => !document.querySelector('.assistant-runtime-toolbar select').disabled);
+  };
+  for (const mode of ['pi','fcc']) {
+    await select.selectOption(mode);
+    await pane().getByLabel('Conversation actions').click();
+    await pane().getByRole('button', { name: mode === 'pi' ? 'Continue in Pi Normal' : 'Continue in FCC', exact: true }).click();
+    await pane().getByRole('textbox', { name: mode === 'pi' ? 'Message Pi Normal' : 'Message FCC', exact: true }).waitFor();
+    await pane().getByLabel('Conversation actions').click();
+    await sent(mode, false); await sent(mode, true); await sent(mode, true, true); await sent(mode, true, 'empty');
+  }
+  const connections = await page.evaluate(() => window.masterFixture.calls.filter(c => c.command === 'pi_chats_connect').map(c => c.args.runtime));
+  assert.deepEqual(connections, ['pi','fcc']);
+  const count = await page.evaluate(() => window.masterFixture.calls.filter(c => c.command === 'pi_chats_rpc' && ['set_auto_compaction','set_auto_retry'].includes(c.args.command)).length);
+  assert.equal(count, 0);
+  result.checks.push('Exactly three primary choices; Pi/FCC explicit connect and attachment runtime binding; no implicit protected-settings RPC');
+  result.checks.push('Pi Normal and FCC attached/unattached displayed and IPC text preserve leading/trailing whitespace, tabs, blank lines, Persian and mixed direction');
+  await menu.click(); await page.getByRole('button', { name: 'Independent Claude Code (advanced)', exact: true }).click();
+  await pane().getByRole('textbox', { name: 'Message Claude Code', exact: true }).waitFor();
+  await sent('claude-code', false); await sent('claude-code', true); await sent('claude-code', true, true); await sent('claude-code', true, 'empty');
+  assert.equal(await select.locator('option').count(), 3);
+  result.checks.push('Independent Claude Code remains separately reachable; attached/unattached original text preserved in display and IPC');
+  await select.selectOption('claude-desktop');
+  await pane().getByRole('textbox', { name: 'Message Claude Desktop', exact: true }).waitFor();
+  const desktopText = String.fromCharCode(32,10,9,32);
+  await pane().getByRole('button', { name: 'Attach files', exact: true }).click();
+  await pane().getByRole('list', { name: 'Attached files' }).waitFor();
+  await page.evaluate(() => { window.masterFixture.holdEnqueue = true; });
+  await pane().getByRole('textbox', { name: 'Message Claude Desktop', exact: true }).fill(desktopText);
+  await pane().getByRole('button', { name: 'Send', exact: true }).click();
+  const retry = pane().getByRole('button', { name: 'Retry exact retained submission', exact: true }); await retry.waitFor();
+  assert.equal(await pane().locator('.chat-user-text').last().textContent(), desktopText);
+  const enqueues = () => page.evaluate(() => window.masterFixture.calls.filter(c => c.command === 'desktop_pi_bridge_request' && c.args.action === 'enqueue').map(c => c.args.input));
+  const first = await enqueues(); assert.equal(first.length, 1); assert.equal(first[0].content, desktopText);
+  await page.waitForTimeout(1700); assert.equal((await enqueues()).length, 1, 'No automatic uncertain replay');
+  await retry.click(); await retry.waitFor({ state: 'hidden' });
+  const after = await enqueues(); assert.equal(after.length, 2); assert.deepEqual(after[1], first[0]);
+  await page.evaluate(() => { for (const message of window.masterFixture.desktop.messages) message.response = 'Synthetic browser reply; no model'; });
+  await page.waitForFunction(() => { const input = document.querySelector('.claude-desktop-chats textarea'); return input && !input.disabled; });
+  await pane().getByRole('textbox', { name: 'Message Claude Desktop', exact: true }).fill(exact);
+  await page.waitForFunction(() => !document.querySelector('.claude-desktop-chats [aria-label="Send"]').disabled);
+  await pane().getByRole('button', { name: 'Send', exact: true }).click();
+  await page.waitForFunction(text => window.masterFixture.desktop.messages.at(-1).content === text, exact);
+  assert.equal(await pane().locator('.chat-user-text').last().textContent(), exact);
+  await page.evaluate(() => { for (const message of window.masterFixture.desktop.messages) message.response = 'Synthetic browser reply; no model'; });
+  await page.waitForFunction(() => !document.querySelector('.claude-desktop-chats textarea').disabled);
+  await pane().getByRole('button', { name: 'Attach files', exact: true }).click();
+  await pane().getByRole('list', { name: 'Attached files' }).waitFor();
+  await pane().getByRole('textbox', { name: 'Message Claude Desktop', exact: true }).fill('');
+  await pane().getByRole('button', { name: 'Send', exact: true }).click();
+  await page.waitForFunction(() => window.masterFixture.desktop.messages.at(-1).content === '');
+  assert.equal(await pane().locator('.chat-user-text').last().textContent(), '');
+  result.checks.push('Empty attachment captions stay empty, including display; user messages never acquire an assistant waiting placeholder');
+  result.checks.push('Whitespace-only attachment captions remain exact across Pi/FCC, independent Claude Code and Desktop browser IPC');
+  result.checks.push('Desktop pending/uncertain UI: exact displayed text; explicit retry retains text, message/conversation IDs and ordered attachment IDs; no automatic replay (mock IPC)');
+  for (const width of [1280,1024,1000]) { await page.setViewportSize({width,height:700}); assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))); }
+  await page.screenshot({ path: path.join(out, 'desktop-1000x700.png') });
+  assert.deepEqual(errors, []);
+  result.passed = true;
+} catch (error) { result.error = String(error); result.stack = error.stack; }
+finally { if (browser) await browser.close(); await new Promise(resolve => server.close(resolve)); await writeFile(path.join(out, 'result.json'), JSON.stringify(result, null, 2) + '\n', { flag: 'wx' }); console.log(JSON.stringify(result, null, 2)); }
+if (!result.passed) process.exitCode = 1;

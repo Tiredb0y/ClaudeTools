@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+const cfg=JSON.parse(fs.readFileSync(path.join(root,'src-tauri/tauri.conf.json'),'utf8'));
+assert.match(pkg.scripts['build:release'], /build:maintenance/);
+assert.equal(cfg.bundle.resources['resources/pi-maintenance.exe'],'pi-maintenance.exe');
+assert(fs.statSync(path.join(root,'src-tauri/resources/pi-maintenance.exe')).size>1000000);
+const desktop=fs.readFileSync(path.join(root,'src-tauri/src/desktop_setup.rs'),'utf8');
+assert(!desktop.includes('if install ||'));
+assert(desktop.includes('if install {'));
+const ui=fs.readFileSync(path.join(root,'src/components/Settings.tsx'),'utf8');
+assert.match(ui,/confirmDialog/);
+assert.match(ui,/pi_maintenance_status/);
+assert.match(ui,/Prompts and selected attachments are sent/);
+console.log('PASS local release resources, explicit extension installation, maintenance confirmation and provider privacy disclosure');

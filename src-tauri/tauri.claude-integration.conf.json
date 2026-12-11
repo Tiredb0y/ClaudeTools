@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CloudTools Claude Code Integration",
+  "version": "0.2.0",
+  "identifier": "com.cloudtools.claudeintegration",
+  "app": {
+    "windows": [
+      {
+        "title": "CloudTools · Claude Code integration candidate",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 1000,
+        "minHeight": 700
+      }
+    ]
+  }
+}

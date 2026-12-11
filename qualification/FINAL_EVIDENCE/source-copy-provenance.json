@@ -1,0 +1,25 @@
+{
+  "schema": "cloudtools-isolated-source-copy-v1",
+  "createdUtc": "2026-12-11T14:22:14.055387+00:00",
+  "sourceRoot": "<USER_PROFILE>\\Desktop\\mergeApps\\CloudTools",
+  "destinationRoot": "<ISOLATED_SOURCE>",
+  "sourceBaseline": "cleanup-work/clean-stage-manifest.json (196-file selected source snapshot)",
+  "sourceBaselineVerification": "AUTONOMOUS-MASTER-MISSION-20261211/evidence/existing-input-integrity.json",
+  "fileCount": 196,
+  "directoryCount": 20,
+  "reparseCount": 0,
+  "sourceHashMismatches": 0,
+  "copyHashMismatches": 0,
+  "exactFileSetVerified": true,
+  "exactDirectorySetVerified": true,
+  "protectedOriginalsModified": false,
+  "buildArtifactsExcluded": [
+    ".build",
+    "node_modules",
+    "dist",
+    "target",
+    "coverage",
+    ".git"
+  ],
+  "verificationPassed": true
+}

@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "per-user MSI authoring",
+      "status": "PASS"
+    },
+    {
+      "name": "per-user NSIS authoring",
+      "status": "PASS"
+    },
+    {
+      "name": "common approved install path",
+      "status": "PASS"
+    },
+    {
+      "name": "no machine-wide installer writes",
+      "status": "PASS"
+    },
+    {
+      "name": "downgrade and related-install rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "same-version and upgrade fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "WebView2 explicit consent",
+      "status": "PASS"
+    },
+    {
+      "name": "unattended WebView2 fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "bootstrapper verification and exit handling",
+      "status": "PASS"
+    },
+    {
+      "name": "preserve user data on uninstall",
+      "status": "PASS"
+    },
+    {
+      "name": "exact uninstall ownership",
+      "status": "PASS"
+    },
+    {
+      "name": "cross-format removal prohibited",
+      "status": "PASS"
+    },
+    {
+      "name": "identity retained",
+      "status": "PASS"
+    },
+    {
+      "name": "restored path and reparse validation",
+      "status": "PASS"
+    },
+    {
+      "name": "payload follows preflight",
+      "status": "PASS"
+    },
+    {
+      "name": "Tauri stock WebView behavior suppressed",
+      "status": "PASS"
+    }
+  ]
+}

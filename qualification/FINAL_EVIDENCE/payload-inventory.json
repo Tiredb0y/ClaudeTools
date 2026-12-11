@@ -1,0 +1,67 @@
+{
+  "schema": "cloudtools-current-payload-v1",
+  "checkedUtc": "2026-12-11T17:25:39.841962+00:00",
+  "status": "PASS",
+  "files": [
+    {
+      "path": "cloudtools.exe",
+      "bytes": 12784128,
+      "sha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf"
+    },
+    {
+      "path": "pi-maintenance.exe",
+      "bytes": 10596136,
+      "sha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae"
+    },
+    {
+      "path": "agentBridge.mjs",
+      "bytes": 43618,
+      "sha256": "c2982fac870ad43a8bc0298d7e0ec56e197f75582555040e0c3d9ed45fed0c0f"
+    },
+    {
+      "path": "index.mjs",
+      "bytes": 788231,
+      "sha256": "4710901ee916cfa9924dd09bea1ac6e8e62c80b3e09e605be6dc8c98039c9e99"
+    },
+    {
+      "path": "terminal.mjs",
+      "bytes": 5943,
+      "sha256": "5f68ea05e748ba4f9d5d792789a750175f513ca1d5284bdc736963ca486929c0"
+    },
+    {
+      "path": "claude-code/claudeCodeHost.mjs",
+      "bytes": 27225,
+      "sha256": "50fc34405b031d08afce45af03abe35338951067cdb755a5a82b228a361b5c4a"
+    },
+    {
+      "path": "claude-code/claudeCodeMcpProxy.mjs",
+      "bytes": 6538,
+      "sha256": "4d3513af4deee5607b889f53dcc2b90e0832bd52a22960914d7fe5b44030927c"
+    },
+    {
+      "path": "claude-code/index.mjs",
+      "bytes": 790233,
+      "sha256": "2c9bab146712034b10eb56e72e3c8c55b44c5ea2e89afa4fcd3ed823a98b03fe"
+    },
+    {
+      "path": "CloudTools-Desktop-Pi-Bridge-0.1.3.mcpb",
+      "bytes": 210501,
+      "sha256": "6bcebeea3f0e60e9161cf225751f9fb20e086f619a718a49399eaadd981b3a0d"
+    },
+    {
+      "path": "Start-CloudTools.ps1",
+      "bytes": 5273,
+      "sha256": "9c4c2118bcc642f9d62f4cb95549919056ef81191196dcaa88bbc39d01c5c642"
+    },
+    {
+      "path": "Start-CloudTools.cmd",
+      "bytes": 169,
+      "sha256": "5b4a712b44a0b58877220c938b89fc37991df183d770057f0867e84204a23f70"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1398,
+      "sha256": "6bc84cda4874e33b65ab7a8173ceb630a39bde1b4c916018796c8a5788b9a51c"
+    }
+  ]
+}

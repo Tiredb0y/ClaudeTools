@@ -1,0 +1,51 @@
+{
+  "previousClosure": {
+    "manifestEntries": 58,
+    "actualFiles": 60,
+    "exactFileSet": true,
+    "reparseCount": 0,
+    "hashMismatchCount": 0,
+    "readbackReceiptPass": true,
+    "allEntriesVerified": true
+  },
+  "priorDelivery": {
+    "manifests": {
+      "SHA256SUMS.txt": {
+        "listedFiles": 46,
+        "missingCount": 0,
+        "hashMismatchCount": 0,
+        "manifestSha256": "d77a742575b9f0b9745dbeac649cf2c44154156f01989cb8a7d07ab3d09537d2",
+        "allEntriesVerified": true
+      },
+      "PAYLOAD_SHA256SUMS.txt": {
+        "listedFiles": 10,
+        "missingCount": 0,
+        "hashMismatchCount": 0,
+        "manifestSha256": "b30006c08b1613c572a2403869966f2fdd1a0207b604f83efb627131776cf571",
+        "allEntriesVerified": true
+      },
+      "evidence-hashes.sha256": {
+        "listedFiles": 47,
+        "missingCount": 0,
+        "hashMismatchCount": 0,
+        "manifestSha256": "27bfca518970912bc66496f8b77b1c8ee0843ec7099b016d6f8be863b2acc1c8",
+        "allEntriesVerified": true
+      }
+    },
+    "actualFileCount": 48,
+    "reparseCount": 0
+  },
+  "sourcePreservation": {
+    "selectedSourceFiles": 196,
+    "baselineFiles": 196,
+    "exactFileSetMatchesBaseline": true,
+    "sourceHashOrSizeMismatches": 0,
+    "sourceReparseCount": 0,
+    "sourceMatchesIndependentlyVerifiedBaseline": true,
+    "historicalBackupPriorVerificationPass": true,
+    "historicalBackupManifestSha256": "257e3e03cd3d6280bf726a896e7275bb3f7201ed864993ffb78a9b748b5f17c1",
+    "historicalBackupMetadataSha256": "bc821ffd29198d7761892f6d3543120abf9f2443eb3932d70dadcee077778813"
+  },
+  "checkedUtc": "2026-12-11T17:01:59.680098+00:00",
+  "allChecksPass": true
+}

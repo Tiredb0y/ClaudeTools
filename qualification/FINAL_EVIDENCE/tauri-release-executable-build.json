@@ -1,0 +1,47 @@
+{
+  "schema": "cloudtools-tauri-release-executable-build-v1",
+  "startedUtc": "2026-12-11T16:34:59.442097+00:00",
+  "completedUtc": "2026-12-11T16:40:30.467930+00:00",
+  "durationSeconds": 331.026,
+  "status": "PASS",
+  "exitCode": 0,
+  "command": [
+    "node.exe",
+    "<ISOLATED_SOURCE>\\node_modules\\@tauri-apps\\cli\\tauri.js",
+    "build",
+    "--no-bundle",
+    "--ci",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "--config",
+    "{\"build\":{\"beforeBuildCommand\":\"\"}}"
+  ],
+  "workingDirectory": "source-working-copy/CloudTools",
+  "environment": {
+    "TMP": "<MISSION>\\build-output\\tmp",
+    "TEMP": "<MISSION>\\build-output\\tmp",
+    "TMPDIR": "<MISSION>\\build-output\\tmp",
+    "CARGO_HOME": "<MISSION>\\build-output\\cargo-home",
+    "CARGO_TARGET_DIR": "<MISSION>\\build-output\\cargo-target",
+    "RUSTUP_HOME": "<USER_PROFILE>\\.rustup",
+    "npm_config_cache": "<MISSION>\\build-output\\npm-cache"
+  },
+  "tauriConfigurationOverride": {
+    "build.beforeBuildCommand": "",
+    "purpose": "Avoid rebuilding already qualified frontend, MCP and helper artifacts while exercising the production Tauri executable build."
+  },
+  "bundling": {
+    "noBundle": true,
+    "installerArtifactsGenerated": false
+  },
+  "artifact": {
+    "relative": "build-output/cargo-target/x86_64-pc-windows-msvc/release/cloudtools.exe",
+    "sizeBytes": 12784128,
+    "sha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf"
+  },
+  "freeBytesAfter": {
+    "C:/": 26355847168,
+    "D:/": 39171850240
+  },
+  "scope": "Tauri release-profile executable build with frontendDist/resources embedding; installer packaging and lifecycle explicitly excluded."
+}

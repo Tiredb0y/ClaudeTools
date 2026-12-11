@@ -1,0 +1,20 @@
+// Produce the three-tool MCPB with a self-contained Node server and bounded Windows peer verifier.
+import { build } from '../mcp-server/node_modules/esbuild/lib/main.js';
+import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, 'desktop-pi-extension', 'package');
+await mkdir(path.join(out, 'server'), { recursive: true });
+if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error('This security-review helper build requires Windows x64');
+const native = spawnSync('rustc', ['--edition=2024', '--crate-name', 'cloudtools_bridge_pipe_client', '--crate-type', 'bin', '-C', 'opt-level=2', '-C', 'strip=symbols', path.join(root, 'src-tauri/src/desktop_bridge_pipe_client.rs'), '-o', path.join(out, 'server/bridge-pipe-client.exe')], { encoding: 'utf8', windowsHide: true, timeout: 120000 });
+if (native.status !== 0) throw new Error(native.stderr || String(native.error || 'Native peer verifier build failed'));
+await build({ entryPoints: [path.join(root, 'desktop-pi-extension/server.mjs')], outfile: path.join(out, 'server/index.mjs'), bundle: true, platform: 'node', format: 'esm', target: 'node20', packages: 'bundle', legalComments: 'inline' });
+await copyFile(path.join(root, 'desktop-pi-extension/manifest.json'), path.join(out, 'manifest.json'));
+const manifest = JSON.parse(await readFile(path.join(out, 'manifest.json'), 'utf8'));
+if (manifest.tools.length !== 3) throw new Error('Unexpected tool exposure');
+const py = `import pathlib,zipfile,hashlib,json\np=pathlib.Path(${JSON.stringify(out)})\noutput=p.parent/'pi-chats-message-bridge-${manifest.version}.mcpb'\nwith zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:\n for name in ('manifest.json','server/bridge-pipe-client.exe','server/index.mjs'):\n  f=p/name\n  if not f.is_file():raise RuntimeError('Missing required package member: '+name)\n  info=zipfile.ZipInfo(name,(2020,1,1,0,0,0))\n  info.compress_type=zipfile.ZIP_DEFLATED\n  info.external_attr=0o100644<<16\n  info.create_system=3\n  z.writestr(info,f.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)\nprint(json.dumps({'package':str(output),'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),'bytes':output.stat().st_size}))\n`;
+const result = spawnSync('python', ['-c', py], { encoding: 'utf8', windowsHide: true });
+if (result.status) throw new Error(result.stderr);
+console.log(result.stdout.trim());

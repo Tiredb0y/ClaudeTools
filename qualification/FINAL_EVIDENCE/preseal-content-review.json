@@ -1,0 +1,9 @@
+{
+  "schema": "cloudtools-final-preseal-content-review-v1",
+  "checkedUtc": "2026-12-11T17:26:50.904559+00:00",
+  "status": "PASS",
+  "regularFileCountBeforeThisReceipt": 50,
+  "textFilesScanned": 45,
+  "issues": [],
+  "scope": "Regular-file/reparse/runtime-directory exclusion, JSON parse and bounded high-confidence secret/privacy patterns. No full malware or arbitrary secret discovery claim. Binary/archive strings are not covered by this text heuristic."
+}

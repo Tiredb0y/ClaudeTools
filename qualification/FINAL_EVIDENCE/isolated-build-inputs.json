@@ -1,0 +1,18 @@
+{
+  "schema": "cloudtools-isolated-build-inputs-v1",
+  "cargoRegistry": {
+    "source": "<USER_PROFILE>\\.cargo\\registry",
+    "destination": "<MISSION>\\build-output\\cargo-home\\registry",
+    "files": 21752,
+    "directories": 4799,
+    "bytes": 564153281
+  },
+  "pythonDependencies": {
+    "source": "D:\\CloudTools-portable\\engineering-20261210-final-local\\build\\python-deps",
+    "destination": "<MISSION>\\build-output\\python-deps",
+    "files": 1747,
+    "directories": 103,
+    "bytes": 8719053
+  },
+  "reparsePointsTraversed": 0
+}

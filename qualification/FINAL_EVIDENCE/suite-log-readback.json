@@ -1,0 +1,105 @@
+{
+  "schema": "cloudtools-suite-log-readback-v1",
+  "checkedUtc": "2026-12-11T17:25:39.841962+00:00",
+  "suites": [
+    {
+      "name": "mcp-bridge",
+      "status": "PASS",
+      "scope": "Windows process/streaming fixture; no provider authentication",
+      "reportedCheckCount": null,
+      "missionLog": "logs/mcp-bridge.log",
+      "missionLogSha256": "49f7dbb2a99fedb1bc11fe40a521a65d523ff3333ef87907d304c6e73d8ecbf4",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "mcp-workspace-security",
+      "status": "PASS",
+      "scope": "Workspace containment and symlink fixture",
+      "reportedCheckCount": null,
+      "missionLog": "logs/mcp-workspace-security.log",
+      "missionLogSha256": "38f4e699a7b4de4fc45e83496c660f1e0ca5f695381623ec2065bfd72967b60c",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "mcp-log-redaction",
+      "status": "PASS",
+      "scope": "Logger redaction fixture",
+      "reportedCheckCount": null,
+      "missionLog": "logs/mcp-log-redaction.log",
+      "missionLogSha256": "b30cc2bd4af6608dcb6b730c9d8ccb044b85fac5c832b9af076ad285c225ceb1",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "claude-code-protocol",
+      "status": "PASS",
+      "scope": "Protocol fixture",
+      "reportedCheckCount": 8,
+      "missionLog": "logs/claude-code-protocol.log",
+      "missionLogSha256": "df6c7fb14ec290c04dd0541158fd289ffdfdc4d11e3b8383201bcbb979e105ea",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "claude-code-integration-fixture",
+      "status": "PASS",
+      "scope": "Real Windows owner/job/proxy with fixture CLI; modelEvidence false",
+      "reportedCheckCount": 12,
+      "missionLog": "logs/claude-code-integration-fixture.log",
+      "missionLogSha256": "9fb443bcf35afdcdbbe7e5dca67eed6b56e8406f9f123ffcbc5fa62d788f6a03",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "release-metadata",
+      "status": "PASS",
+      "scope": "Source/release metadata",
+      "reportedCheckCount": null,
+      "missionLog": "logs/release-metadata.log",
+      "missionLogSha256": "47986d77541ea522fcc2b09a63063ef308b5678eae24181bb344b29852fcd9e4",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "release-exclusions",
+      "status": "PASS",
+      "scope": "Static release resource/privacy policy",
+      "reportedCheckCount": null,
+      "missionLog": "logs/release-exclusions.log",
+      "missionLogSha256": "ae19eb588e03130c00d4db522188a8249a23b9aaeb675421e38a1792f8eaa985",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "maintenance-lifecycle-fixture",
+      "status": "PASS",
+      "scope": "Actual TSX handlers; all IPC/dialog/events mocked",
+      "reportedCheckCount": 9,
+      "missionLog": "logs/maintenance-lifecycle-fixture.log",
+      "missionLogSha256": "31f9e2a4a7fcde99bd07bafbbf1785df318aaac795bcea5c9e27e0d77be98814",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "desktop-pi-discovery-security",
+      "status": "PASS",
+      "scope": "Packaged MCP and real named pipes; no actual Desktop/model/OS ACL acceptance",
+      "reportedCheckCount": 13,
+      "missionLog": "logs/desktop-pi-discovery-security.log",
+      "missionLogSha256": "0e809ad2e28d173653c6530872d77964752828015029c124ba78640a6be672e2",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "installer-static-policy",
+      "status": "PASS",
+      "scope": "Static installer policy; no lifecycle",
+      "reportedCheckCount": 16,
+      "missionLog": "logs/installer-static-policy.log",
+      "missionLogSha256": "bd89139f6ac202ad7b5813861cd4a94825446540bbd95bd3ab8b60b9c06ba016",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    },
+    {
+      "name": "maintenance-longpaths",
+      "status": "PASS",
+      "scope": "Python disposable paths/junctions; no installer",
+      "reportedCheckCount": 3,
+      "missionLog": "logs/maintenance-longpaths.log",
+      "missionLogSha256": "78a0024a9a7ebf78325d882f379f6c2b319101e75fa9339357b753c303a0f3a1",
+      "basis": "Reviewed complete log and positive completion marker; fixture scope retained. No invented aggregate exit code."
+    }
+  ]
+}

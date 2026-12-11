@@ -1,0 +1,6 @@
+{
+  "closeSent": true,
+  "exitConfirmed": false,
+  "scope": "Only the uniquely matched mission synthetic Chrome profile root; initial harness missed mixed path separators.",
+  "schema": "cloudtools-owned-chrome-attempt1-normal-close-v1"
+}

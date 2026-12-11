@@ -1,0 +1,39 @@
+{
+  "testIdentity": {
+    "identityValuesOmitted": true,
+    "isDesignatedStandardTestUser": false,
+    "isAdministrator": false
+  },
+  "appSha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+  "schema": "cloudtools-exact-package-runtime-v1",
+  "checkedUtc": "2026-12-11T16:57:32.9053537Z",
+  "status": "PASS",
+  "scope": "Exact candidate app/resources; packaged production WebView, real UI handlers, native IPC and disposable SQLite data; temporary loopback debug port only for test process; no authentication/provider request; sampled memory is not a benchmark.",
+  "errorType": "",
+  "cycles": [
+    {
+      "uiHarnessExitCode": 0,
+      "remainingOwnedProcesses": 0,
+      "observedAppWorkingSetMiB": 26.75,
+      "cycleSeconds": 18.286,
+      "phase": "create",
+      "normalWindowClose": true,
+      "ownedImageNames": [
+        "cloudtools.exe",
+        "msedgewebview2.exe"
+      ]
+    },
+    {
+      "uiHarnessExitCode": 0,
+      "remainingOwnedProcesses": 0,
+      "observedAppWorkingSetMiB": 25.46,
+      "cycleSeconds": 12.768,
+      "phase": "persistence",
+      "normalWindowClose": true,
+      "ownedImageNames": [
+        "cloudtools.exe",
+        "msedgewebview2.exe"
+      ]
+    }
+  ]
+}

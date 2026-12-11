@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CloudTools",
+  "version": "0.2.2",
+  "identifier": "com.cloudtools.app",
+  "build": {
+    "beforeDevCommand": "npm run build:claude && npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build:release",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CloudTools",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 1000,
+        "minHeight": 700
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:*; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": {
+      "../mcp-server/dist/agentBridge.mjs": "agentBridge.mjs",
+      "../mcp-server/dist/index.mjs": "index.mjs",
+      "../mcp-server/dist/terminal.mjs": "terminal.mjs",
+      "../mcp-server/claude-dist/claudeCodeHost.mjs": "claude-code/claudeCodeHost.mjs",
+      "../mcp-server/claude-dist/claudeCodeMcpProxy.mjs": "claude-code/claudeCodeMcpProxy.mjs",
+      "../mcp-server/claude-dist/index.mjs": "claude-code/index.mjs",
+      "resources/pi-maintenance.exe": "pi-maintenance.exe"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": {
+        "type": "skip"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

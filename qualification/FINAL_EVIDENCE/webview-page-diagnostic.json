@@ -1,0 +1,69 @@
+{
+  "schema": "cloudtools-webview-diagnostic-v1",
+  "targetCount": 1,
+  "targetType": "page",
+  "targetUrl": "http://tauri.localhost/",
+  "page": {
+    "readyState": "complete",
+    "title": "CloudTools \u252c\u2556 Pi workspace",
+    "hasReactRoot": true,
+    "rootChildCount": 1,
+    "bodyChildCount": 1,
+    "scriptCount": 1,
+    "stylesheetCount": 1,
+    "resourceCount": 8,
+    "resources": [
+      {
+        "name": "index-i0YycW5U.js",
+        "kind": "script",
+        "transferSize": 687598,
+        "decodedBodySize": 687298
+      },
+      {
+        "name": "index-BvlDV2ut.css",
+        "kind": "link",
+        "transferSize": 29480,
+        "decodedBodySize": 29180
+      },
+      {
+        "name": "pi_chats_get_paths",
+        "kind": "fetch",
+        "transferSize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "name": "pi_chats_migrate_preferences",
+        "kind": "fetch",
+        "transferSize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "name": "cloudtools.svg",
+        "kind": "other",
+        "transferSize": 578,
+        "decodedBodySize": 278
+      },
+      {
+        "name": "pi_chats_draft_persistence",
+        "kind": "fetch",
+        "transferSize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "name": "pi_chats_list_conversations",
+        "kind": "fetch",
+        "transferSize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "name": "pi_chats_list_deleted",
+        "kind": "fetch",
+        "transferSize": 0,
+        "decodedBodySize": 0
+      }
+    ],
+    "tauriApiPresent": false
+  },
+  "status": "PASS",
+  "errorType": ""
+}

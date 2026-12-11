@@ -1,0 +1,33 @@
+{
+  "schema": "cloudtools-maintenance-helper-build-v1",
+  "createdUtc": "2026-12-11T15:55:31.628260+00:00",
+  "status": "PASS",
+  "command": [
+    "python",
+    "-B",
+    "scripts/build_pi_maintenance.py"
+  ],
+  "workingDirectory": "source-working-copy/CloudTools",
+  "exitCode": 0,
+  "stdoutLog": "logs/maintenance-helper-build.stdout.log",
+  "stderrLog": "logs/maintenance-helper-build.stderr.log",
+  "environment": {
+    "TMP": "<MISSION>\\build-output\\tmp",
+    "TEMP": "<MISSION>\\build-output\\tmp",
+    "TMPDIR": "<MISSION>\\build-output\\tmp",
+    "CLOUDTOOLS_PYTHON_DEPS": "<MISSION>\\build-output\\python-deps",
+    "PYINSTALLER_CONFIG_DIR": "<MISSION>\\build-output\\pyinstaller-cache"
+  },
+  "artifact": {
+    "exists": true,
+    "relative": "source-working-copy/CloudTools/src-tauri/resources/pi-maintenance.exe",
+    "sizeBytes": 10596136,
+    "sha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+    "mtimeUtc": "2026-12-11T15:55:31.547787+00:00"
+  },
+  "freeBytesAfter": {
+    "C:/": 26404659200,
+    "D:/": 39401984000
+  },
+  "scope": "Fresh 64-bit Windows PyInstaller build with isolated local dependency tree plus shared Python runtime/site packages; no lifecycle operation."
+}

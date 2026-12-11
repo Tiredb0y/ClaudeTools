@@ -1,0 +1,24 @@
+{
+  "schema": "cloudtools-exact-package-ui-v1",
+  "phase": "persistence",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "React application rendered from embedded assets",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic project survives normal close and relaunch",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic account survives normal close and relaunch",
+      "status": "PASS"
+    }
+  ],
+  "pages": [],
+  "externalAuthenticationTested": false,
+  "providerRequestsSent": false,
+  "interaction": "CDP DOM actions against the packaged WebView; actual Rust IPC and SQLite, no mocked product APIs",
+  "errorType": ""
+}

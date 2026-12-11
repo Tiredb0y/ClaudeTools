@@ -1,0 +1,18 @@
+{
+  "errorType": "",
+  "scope": "Synthetic account UI launch; fresh Chrome process with exact dedicated disposable user-data-dir; normal closure of only owned browser; no sign-in, profile-content inspection or personal migration.",
+  "checkedUtc": "2026-12-11T17:11:37.6370130Z",
+  "schema": "cloudtools-exact-package-chrome-isolation-v1",
+  "appSha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+  "checks": {
+    "ownedBrowserTreeExited": true,
+    "testAppClosedNormally": true,
+    "oneAppOwnedProfile": true,
+    "exactDedicatedUserDataArgument": true,
+    "profileUnderDisposableData": true,
+    "uiHandlerSucceeded": true,
+    "rootWasNew": true,
+    "preexistingBrowserIdentitiesStillPresent": true
+  },
+  "status": "PASS"
+}

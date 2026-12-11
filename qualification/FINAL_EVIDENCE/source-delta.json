@@ -1,0 +1,63 @@
+{
+  "schema": "cloudtools-selected-source-delta-v1",
+  "checkedUtc": "2026-12-11T17:25:39.841962+00:00",
+  "baselineFiles": 196,
+  "missingBaselineFiles": [],
+  "changedBaselineFiles": [
+    {
+      "path": "desktop-pi-extension/pi-chats-message-bridge-0.1.3.mcpb",
+      "oldSha256": "483281550d2969e85e09a495950ee55159cee1196cf91d565b41e314004a3a09",
+      "newSha256": "6bcebeea3f0e60e9161cf225751f9fb20e086f619a718a49399eaadd981b3a0d",
+      "bytes": 210501
+    },
+    {
+      "path": "maintenance-source/Pi Chats Source/native/installation.py",
+      "oldSha256": "ee755bbdf63f3699efb5bef14d5d1019f10f77963c2f8269289364b9914c9a1e",
+      "newSha256": "04949c9c1e272e0710e31f8bf619e367b98d89d75dc1096848822a7149a4c80b",
+      "bytes": 24064
+    },
+    {
+      "path": "maintenance-source/Pi Chats Source/native/uninstall_data.py",
+      "oldSha256": "7be4dd5ffed61f7ed5ec706bf0bad621ab3673a36e6fa1c94ee655cea3218c11",
+      "newSha256": "a7e7b3a707a3ce90c4fe0437d33cc6ef044d17a55de40a5da1efd21b01d5e262",
+      "bytes": 9517
+    },
+    {
+      "path": "src-tauri/resources/pi-maintenance.exe",
+      "oldSha256": "1c3112878d8776334278aa5c2bf7b48f1cab0c088930b36e3d8276cddae4c18a",
+      "newSha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+      "bytes": 10596136
+    },
+    {
+      "path": "src-tauri/src/claude_manager.rs",
+      "oldSha256": "b46ffde9b782d37838615f554312e295bc1d1c212b31a4f0b3bbac57c30439a8",
+      "newSha256": "0c6392956cfdf37380c4ef56de0cf287b129621bd63143bc25796f7dc982a213",
+      "bytes": 1105
+    },
+    {
+      "path": "src-tauri/src/desktop_setup.rs",
+      "oldSha256": "662e9227fdd5b4a636b06bfc3c32ae3094f4b0a0377bf7320b37c981c100fc76",
+      "newSha256": "0e79ffed2629a4a9d8dc276eb7db0040b7de56e6ee770caa3d4fb7df95e40668",
+      "bytes": 11386
+    },
+    {
+      "path": "src/components/Dashboard.tsx",
+      "oldSha256": "6889bf8240cce96d2f772725d333ed3fe9a184485c4d2ef72cdd2d947c212202",
+      "newSha256": "b37b0bde0844bcee5aa7111bafe0cdc82dcf6cbe19c35310a9b14a18633272d0",
+      "bytes": 7961
+    },
+    {
+      "path": "src/components/Settings.tsx",
+      "oldSha256": "5f0be1d6f2a335514487f986c9df0a64ed1d2b898cb2f1b6301fecf84219d057",
+      "newSha256": "d68b58aa6a3d55707cf4f95c98db6695c4343c9b90acd97bf2c576dc410fb39c",
+      "bytes": 17834
+    }
+  ],
+  "newSourceFiles": [
+    {
+      "path": "maintenance-source/Pi Chats Source/native/test_uninstall_longpaths.py",
+      "sha256": "b81337f669d1afef76554b78e2464a92b3b1d53080d7663e6dcc0969ba79bca2"
+    }
+  ],
+  "scope": "Baseline paths plus the added permanent longpath regression. Generated additions are bound by build receipts/payload inventory; this is not an exhaustive build-cache inventory."
+}

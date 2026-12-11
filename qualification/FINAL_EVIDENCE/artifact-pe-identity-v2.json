@@ -1,0 +1,26 @@
+{
+  "schema": "cloudtools-pe-identity-v1",
+  "checkedUtc": "2026-12-11T17:01:55.8451391Z",
+  "artifacts": [
+    {
+      "name": "cloudtools.exe",
+      "sizeBytes": 12784128,
+      "sha256": "0a93b6ebb258f8a20f4d652252de794e9d383fd912e698794c3acb875b0626cf",
+      "architecture": "x64 PE32+",
+      "fileVersion": "0.2.2",
+      "productVersion": "0.2.2",
+      "productName": "CloudTools",
+      "authenticodeStatus": "NotSigned"
+    },
+    {
+      "name": "pi-maintenance.exe",
+      "sizeBytes": 10596136,
+      "sha256": "5f02913d1df1021826655f1af3535733ec7f9980125ad665bf1b3fe8300e7fae",
+      "architecture": "x64 PE32+",
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "authenticodeStatus": "NotSigned"
+    }
+  ]
+}

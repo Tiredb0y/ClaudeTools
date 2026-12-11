@@ -1,0 +1,82 @@
+{
+  "schema": "cloudtools-native-build-test-v1",
+  "createdUtc": "2026-12-11T15:53:14.576504+00:00",
+  "status": "PASS",
+  "toolchain": {
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "target": "x86_64-pc-windows-msvc",
+    "lockedOffline": true
+  },
+  "commands": [
+    {
+      "name": "native-release-tests",
+      "command": [
+        "--locked",
+        "--offline",
+        "test",
+        "--release",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--bin",
+        "cloudtools",
+        "--",
+        "--test-threads=1"
+      ],
+      "workingDirectory": "source-working-copy/CloudTools/src-tauri",
+      "exitCode": 0,
+      "stdoutLog": "logs/native-release-tests.stdout.log",
+      "stderrLog": "logs/native-release-tests.stderr.log",
+      "tempEnvironment": {
+        "TMP": "<MISSION>\\build-output\\tmp",
+        "TEMP": "<MISSION>\\build-output\\tmp",
+        "TMPDIR": "<MISSION>\\build-output\\tmp",
+        "CARGO_HOME": "<MISSION>\\build-output\\cargo-home",
+        "CARGO_TARGET_DIR": "<MISSION>\\build-output\\cargo-target",
+        "RUSTUP_HOME": "<USER_PROFILE>/.rustup"
+      },
+      "testResult": {
+        "passed": 86,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    {
+      "name": "native-release-build",
+      "command": [
+        "--locked",
+        "--offline",
+        "build",
+        "--release",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--bin",
+        "cloudtools"
+      ],
+      "workingDirectory": "source-working-copy/CloudTools/src-tauri",
+      "exitCode": 0,
+      "stdoutLog": "logs/native-release-build.stdout.log",
+      "stderrLog": "logs/native-release-build.stderr.log",
+      "tempEnvironment": {
+        "TMP": "<MISSION>\\build-output\\tmp",
+        "TEMP": "<MISSION>\\build-output\\tmp",
+        "TMPDIR": "<MISSION>\\build-output\\tmp",
+        "CARGO_HOME": "<MISSION>\\build-output\\cargo-home",
+        "CARGO_TARGET_DIR": "<MISSION>\\build-output\\cargo-target",
+        "RUSTUP_HOME": "<USER_PROFILE>/.rustup"
+      }
+    }
+  ],
+  "artifact": {
+    "exists": true,
+    "relative": "build-output/cargo-target/x86_64-pc-windows-msvc/release/cloudtools.exe",
+    "sizeBytes": 12600320,
+    "sha256": "550c5550b8323e16eca28bd69b11630cfea1882c3ccc52d4f4e3f10bba5e5a4c",
+    "mtimeUtc": "2026-12-11T15:53:13.934944+00:00"
+  },
+  "freeBytesAfter": {
+    "C:/": 26405314560,
+    "D:/": 39400218624
+  },
+  "scope": "Release-profile native Windows unit suite and executable build in isolated mission target; this does not establish GUI launch/runtime acceptance or installer lifecycle."
+}

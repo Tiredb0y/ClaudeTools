@@ -1,0 +1,51 @@
+{
+  "name": "cloudtools",
+  "private": true,
+  "version": "0.2.2",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:all": "npm run build && npm --prefix mcp-server run build",
+    "build:release": "npm run build:all && npm run build:claude && npm run build:desktop-extension && npm run build:maintenance",
+    "build:claude": "node mcp-server/build-claude-code.mjs",
+    "build:desktop-extension": "node scripts/build_desktop_pi_extension.mjs",
+    "test:metadata": "node scripts/test_release_metadata.mjs",
+    "test:release-exclusions": "node scripts/test_release_exclusions.mjs",
+    "test:claude": "node scripts/test_claude_code_integration.mjs",
+    "test:bridge": "npm --prefix mcp-server run test:bridge",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "test:installer-policy": "node scripts/test_installer_policy.mjs",
+    "build:maintenance": "python scripts/build_pi_maintenance.py"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "better-sqlite3": "^13.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@tauri-apps/plugin-fs": "^2.7.1",
+    "@tauri-apps/plugin-os": "^2.4.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-shell": "^2.6.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.0.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true
+  }
+}

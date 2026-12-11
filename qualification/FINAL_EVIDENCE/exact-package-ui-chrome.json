@@ -1,0 +1,24 @@
+{
+  "schema": "cloudtools-exact-package-ui-v1",
+  "phase": "chrome",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "React application rendered from embedded assets",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic account present before dedicated browser launch",
+      "status": "PASS"
+    },
+    {
+      "name": "Open Chrome UI handler invoked for synthetic account",
+      "status": "PASS"
+    }
+  ],
+  "pages": [],
+  "externalAuthenticationTested": false,
+  "providerRequestsSent": false,
+  "interaction": "CDP DOM actions against the packaged WebView; actual Rust IPC and SQLite, no mocked product APIs",
+  "errorType": ""
+}

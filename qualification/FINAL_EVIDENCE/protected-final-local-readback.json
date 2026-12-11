@@ -1,0 +1,9 @@
+{
+  "schema": "cloudtools-protected-final-local-readback-v1",
+  "checkedUtc": "2026-12-11T17:26:50.795507+00:00",
+  "status": "PASS",
+  "manifestSha256": "ee3ecbfda65a14fc4d5b50da366cb9dab91ab74d54e91cbf795d2c8c6ebf6231",
+  "listedFilesVerified": 46,
+  "hashMismatches": 0,
+  "scope": "Read-only verification of all entries in predecessor FINAL-LOCAL SHA256SUMS.txt; does not claim coverage of unlisted files or private session data."
+}
